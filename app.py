@@ -2,10 +2,11 @@ from cs50 import SQL
 from flask import Flask, redirect, render_template, session
 from flask_session import Session
 from flask_limiter.util import get_remote_address
-
 from flask_limiter import Limiter
-
 from datetime import timedelta
+# security
+from werkzeug.security import check_password_hash, generate_password_hash
+
 
 
 
@@ -22,7 +23,7 @@ Session(app)
 db = SQL("sqlite:///Reveil.db")
 
 # constructor call for limiter to ensure limited amount of account creation per hour
-limiter = Limiter(key_func = get_remote_address, app = app default_limits = ["10 per day","3 per hour"])
+limiter = Limiter( key_func = get_remote_address, app = app, default_limits = ["10 per day","3 per hour"])
 
 
 @app.route("/")
@@ -44,6 +45,9 @@ def product():
 @app.route("/login")
 def login():
     #todo
+    # show profile if logged in
+    # login
+    # else redirect  to register
     return "sho"
 
 # Create New account
