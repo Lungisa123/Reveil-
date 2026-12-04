@@ -1,6 +1,8 @@
 from cs50 import SQL
 from flask import Flask, redirect, render_template, session
 from flask_session import Session
+from flask_limiter.util import get_remote_address
+
 from flask_limiter import Limiter
 
 from datetime import timedelta
@@ -20,7 +22,7 @@ Session(app)
 db = SQL("sqlite:///Reveil.db")
 
 # constructor call for limiter to ensure limited amount of account creation per hour
-limiter = Limiter(key_func = get_remote_address, app = app)
+limiter = Limiter(key_func = get_remote_address, app = app default_limits = ["10 per day","3 per hour"])
 
 
 @app.route("/")
