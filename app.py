@@ -29,3 +29,15 @@ def shop():
 @app.route("/product")
 def product():
     return render_template("product.html")
+
+# login route
+@app.route("/login")
+def login():
+    #todo
+    return "sho"
+
+# Create New account
+@app.route("/Regiter")
+def register():
+    # todo
+    return "shoo"
