@@ -1,3 +1,4 @@
+from cs50 import SQL
 from flask import Flask, redirect, render_template, session
 from flask_session import Session
 from datetime import timedelta
@@ -13,6 +14,8 @@ app.config["SESSION_TYPE"] = "filesystem"
 app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days = 30)
 Session(app)
 
+# This is temporary and we will migrate to ORMS instead
+db = SQL("sqlite:///Reveil.db")
 
 @app.route("/")
 def index():
