@@ -41,3 +41,11 @@ def login():
 def register():
     # todo
     return "shoo"
+
+@app.route("/logout")
+def logout():
+    # forget user
+    session.clear()
+
+    # redirect home
+    return redirect("/")
