@@ -9,7 +9,7 @@ from datetime import timedelta
 
 app = Flask(__name__)
 
-# session configuration ?permanent sessions that last for 30 days // stores on server side
+# session configuration ?permanent sessions that last for 30 days // stored  server side as files
 
 app.config["SESSION_PERMANENT"] = True
 app.config["SESSION_TYPE"] = "filesystem"
@@ -19,7 +19,7 @@ Session(app)
 # This is temporary and we will migrate to ORMS instead
 db = SQL("sqlite:///Reveil.db")
 
-# constructor call for limiter to ensure limited amount of account creations per hour
+# constructor call for limiter to ensure limited amount of account creation per hour
 limiter = Limiter(key_func = get_remote_address, app = app)
 
 
@@ -27,7 +27,7 @@ limiter = Limiter(key_func = get_remote_address, app = app)
 def index():
     return render_template("index.html")
 
-# The ff route are temp n were used for testing
+######## The ff route are temp n were used for testing #########
 @app.route("/shop")
 def shop():
     return render_template("shop.html")
@@ -35,7 +35,7 @@ def shop():
 @app.route("/product")
 def product():
     return render_template("product.html")
-# deletion ends here
+########## deletion ends here ###################
 
 
 # login route
