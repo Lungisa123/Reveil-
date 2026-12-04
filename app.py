@@ -1,6 +1,8 @@
 from cs50 import SQL
 from flask import Flask, redirect, render_template, session
 from flask_session import Session
+from flask_limiter import Limiter
+
 from datetime import timedelta
 
 
@@ -17,11 +19,15 @@ Session(app)
 # This is temporary and we will migrate to ORMS instead
 db = SQL("sqlite:///Reveil.db")
 
+# constructor call for limiter to ensure limited amount of account creations per hour
+limiter = Limiter(key_func = get_remote_address, app = app)
+
+
 @app.route("/")
 def index():
     return render_template("index.html")
 
-
+# The ff route are temp n were used for testing
 @app.route("/shop")
 def shop():
     return render_template("shop.html")
@@ -29,6 +35,8 @@ def shop():
 @app.route("/product")
 def product():
     return render_template("product.html")
+# deletion ends here
+
 
 # login route
 @app.route("/login")
@@ -38,6 +46,7 @@ def login():
 
 # Create New account
 @app.route("/Regiter")
+@limiter.limit("3 per hour")
 def register():
     # todo
     return "shoo"
