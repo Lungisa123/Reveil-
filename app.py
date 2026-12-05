@@ -23,7 +23,7 @@ Session(app)
 db = SQL("sqlite:///Reveil.db")
 
 # constructor call for limiter to ensure limited amount of account creation per hour
-limiter = Limiter( key_func = get_remote_address, app = app, default_limits = ["10 per day","3 per hour"])
+limiter = Limiter( key_func = get_remote_address, app = app, default_limits = ["30 per day","15 per hour"])
 
 # Create temporary development key
 app.config["SECRET_KEY"] = "temporary-development-key..this will be replaced before deployment"
@@ -42,7 +42,7 @@ def product():
     return render_template("product.html")
 
 @app.route("/profile")
-def product():
+def profile():
     return render_template("profile.html")
 ########## deletion ends here ###################
 
@@ -60,18 +60,18 @@ def login():
 @app.route("/Register", methods = ["GET", "POST"])
 @limiter.limit("3 per hour")
 def register():
-    form = register()
-
-    if request.method == "POST"
+    #form = register()
+    return "sho"
+    #if request.method == "POST"
 
         # verify if all form conditions are met
-        if form.validate_on_submit():
+        #if form.validate_on_submit():
 
 
 
-    else:
+    #else:
 
-        return render_template("register.html", form = form)
+       # return render_template("register.html", form = form)
 
 @app.route("/logout")
 def logout():
