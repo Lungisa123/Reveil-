@@ -30,10 +30,13 @@
         <p class="auth-sub">Tell us a little about you.</p>
         <form class="auth-form" method="post">
           <!-- add your own form attributes (action, csrf token, etc.) on the <form> tag above -->
+            {{ form.hidden_tag() }}
           <div class="auth-row">
           <div class="auth-field">
             <!-- label: "First name" -> class="auth-label" -->
+             {{ form.name.label }}
             <!-- input: first name (text) -> class="auth-input" -->
+             {{ form}}
             <!-- error message (optional) -> class="auth-error"  (add class "has-error" to this .auth-field to show it) -->
           </div>
           <div class="auth-field">
