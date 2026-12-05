@@ -1,0 +1,68 @@
+{% extends 'layout.html' %}
+
+<main class="profile">
+  <div class="profile-head">
+    <div class="profile-avatar" aria-hidden="true"><!-- initials go here (e.g. AL) --></div>
+    <div>
+      <h1 class="profile-name"><!-- full name goes here --></h1>
+      <p class="profile-since">Member since <!-- month and year go here --></p>
+    </div>
+  </div>
+  <div class="profile-layout">
+    <nav aria-label="Account">
+      <ul class="profile-nav">
+        <li><a class="is-active" href="profile.html" aria-current="page">Profile</a></li>
+        <li><a href="#">Orders</a></li>
+        <li><a class="profile-signout" href="#">Sign out</a></li>
+      </ul>
+    </nav>
+    <div class="profile-content">
+      <section class="profile-card" aria-labelledby="pi-title">
+        <div class="profile-card-head"><h2 class="profile-card-title" id="pi-title">Personal information</h2></div>
+        <dl class="profile-list">
+          <div class="profile-row">
+            <dt class="profile-label">First name</dt>
+            <dd class="profile-value"><!-- first name goes here --></dd>
+            <dd class="profile-edit"><a href="#">Edit</a></dd>
+          </div>
+          <div class="profile-row">
+            <dt class="profile-label">Last name</dt>
+            <dd class="profile-value"><!-- last name goes here --></dd>
+            <dd class="profile-edit"><a href="#">Edit</a></dd>
+          </div>
+          <div class="profile-row">
+            <dt class="profile-label">Email address</dt>
+            <dd class="profile-value"><!-- email goes here --><!-- show only if the email is verified: <span class="profile-badge">VERIFIED</span> --></dd>
+            <dd class="profile-edit"><a href="#">Edit</a></dd>
+          </div>
+          <div class="profile-row">
+            <dt class="profile-label">Phone number</dt>
+            <dd class="profile-value"><!-- phone number goes here --></dd>
+            <dd class="profile-edit"><a href="#">Edit</a></dd>
+          </div>
+          <div class="profile-row">
+            <dt class="profile-label">Password</dt>
+            <dd class="profile-value">••••••••<small>Last changed <!-- date goes here --></small></dd>
+            <dd class="profile-edit"><a href="#">Change</a></dd>
+          </div>
+        </dl>
+      </section>
+      <section class="profile-card" aria-labelledby="pref-title">
+        <div class="profile-card-head"><h2 class="profile-card-title" id="pref-title">Preferences</h2></div>
+        <dl class="profile-list">
+          <div class="profile-row">
+            <dt class="profile-label">Offers &amp; new drops</dt>
+            <dd class="profile-value"><!-- "Subscribed" or "Not subscribed" goes here --><small>Email me about new drops and offers</small></dd>
+            <dd class="profile-edit"><a href="#">Manage</a></dd>
+          </div>
+        </dl>
+      </section>
+      <section class="profile-card" aria-labelledby="addr-title">
+        <div class="profile-card-head"><h2 class="profile-card-title" id="addr-title">Delivery address</h2></div>
+        <!-- if the user has a saved address, show it here instead of the empty state below -->
+        <div class="profile-empty"><p>No delivery address saved yet.</p><a class="btn" href="#">Add address</a></div>
+      </section>
+    </div>
+  </div>
+</main>
+{% endblock %}
