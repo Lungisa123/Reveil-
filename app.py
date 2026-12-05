@@ -8,7 +8,7 @@ from datetime import timedelta
 from werkzeug.security import check_password_hash, generate_password_hash
 
 
-
+from formz import register,login
 
 app = Flask(__name__)
 
@@ -25,6 +25,8 @@ db = SQL("sqlite:///Reveil.db")
 # constructor call for limiter to ensure limited amount of account creation per hour
 limiter = Limiter( key_func = get_remote_address, app = app, default_limits = ["10 per day","3 per hour"])
 
+# Create temporary development key
+app.config["SECRET_KEY"] = "temporary-development-key..this will be replaced before deployment"
 
 @app.route("/")
 def index():
@@ -51,11 +53,21 @@ def login():
     return "sho"
 
 # Create New account
-@app.route("/Regiter")
+@app.route("/Register", methods = ["GET", "POST"])
 @limiter.limit("3 per hour")
 def register():
-    # todo
-    return "shoo"
+    form = register()
+
+    if request.method == "POST"
+
+        # verify if all form conditions are met
+        if form.validate_on_submit():
+
+
+
+    else:
+
+        return render_template("register.html", form = form)
 
 @app.route("/logout")
 def logout():
