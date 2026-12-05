@@ -40,6 +40,10 @@ def shop():
 @app.route("/product")
 def product():
     return render_template("product.html")
+
+@app.route("/profile")
+def product():
+    return render_template("profile.html")
 ########## deletion ends here ###################
 
 
