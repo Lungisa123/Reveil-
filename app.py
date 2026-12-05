@@ -51,11 +51,11 @@ def login():
     return "sho"
 
 # Create New account
-@app.route("/Regiter")
+@app.route("/register")
 @limiter.limit("3 per hour")
 def register():
     # todo
-    return "shoo"
+    return render_template("register.html")
 
 @app.route("/logout")
 def logout():
