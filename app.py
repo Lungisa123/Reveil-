@@ -43,7 +43,7 @@ def product():
 
 @app.route("/profile")
 def profile():
-    return render_template("profile.html")
+    return render_template("register.html")
 ########## deletion ends here ###################
 
 
