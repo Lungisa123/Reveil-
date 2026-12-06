@@ -8,7 +8,7 @@ from datetime import timedelta
 from werkzeug.security import check_password_hash, generate_password_hash
 
 
-from formz import register,login
+from formz import sign_in,sign_up
 
 app = Flask(__name__)
 
@@ -60,7 +60,7 @@ def login():
 @app.route("/Register", methods = ["GET", "POST"])
 @limiter.limit("3 per hour")
 def register():
-    #form = register()
+    #form = sign_up()
     return "sho"
     #if request.method == "POST"
 
