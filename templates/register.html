@@ -16,7 +16,7 @@
 
         <label for="surName">{{ form.surname.label }}</label>
 
-        {{ form.surnanme( id="surname", placeholder="Surname" ) }}
+        {{ form.surname( id="surname", placeholder="Surname" ) }}
         <p id="surNameError"></p>
 
 
@@ -25,12 +25,13 @@
         <p id="passwordError"></p>
 
 
-        <label for="verifyPassword">{{ confirm.confirm_password.label }}</label>
-         {{ form.confirm_password() }}
+        <label for="verifyPassword">{{ form.confirm_password.label }}</label>
+         {{ form.confirm_password( placeholder = "Confirm password ") }}
 
         <p id="VerifyPasswordError"></p>
          {{message}}
-        <button type="submit">Register</button>
-    </form>
+        
+         {{ form.submit( placeholder = "Create Account" ) }}
+        </form>
 </body>
 </html>

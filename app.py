@@ -1,5 +1,5 @@
 from cs50 import SQL
-from flask import Flask, redirect, render_template, session
+from flask import Flask, redirect, render_template, session, request
 from flask_session import Session
 from flask_limiter.util import get_remote_address
 from flask_limiter import Limiter
@@ -59,12 +59,12 @@ def login():
     return "sho"
 
 # Create New account
-@app.route("/Register", methods = ["GET", "POST"])
-@limiter.limit("3 per hour")
+@app.route("/register", methods = ["GET", "POST"])
+@limiter.limit("10 per hour")
 def register():
     form = sign_up()
 
-    if request.method == "POST"
+    if request.method == "POST":
 
         # verify if all form conditions are met
         if form.validate_on_submit():
@@ -88,9 +88,10 @@ def register():
             except ValueError:
                 return render_template(" register.html", form = form, message = "Account already exists :(" )
 
-
+        # conditions violated by user
         else:
             return "Noooooooooooooooo!!"
+
     else:
         return render_template("register.html", form = form)
 
