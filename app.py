@@ -60,7 +60,7 @@ def login():
 
 # Create New account
 @app.route("/register", methods = ["GET", "POST"])
-@limiter.limit("10 per hour")
+#@limiter.limit("10 per hour")
 def register():
     form = sign_up()
 
@@ -80,9 +80,9 @@ def register():
             try:
                 #db.execute("BEGIN TRANSACTION")
                 db.execute("""INSERT INTO users 
-                (name, surname, email, hash) 
-                VALUES (?,?,?,?)""",
-                    name.capitalize(), surname.capitalize(),email.lower(), generate_password_hash(password))
+                          (name, surname, email, hash) 
+                          VALUES (?,?,?,?)""",
+                          name.capitalize(), surname.capitalize(),email.lower(), generate_password_hash(password))
                 #db.execute("COMMIT")
 
             except ValueError:
@@ -90,7 +90,8 @@ def register():
 
         # conditions violated by user
         else:
-            return "Noooooooooooooooo!!"
+            return render_template("register.html", form = form)
+
 
     else:
         return render_template("register.html", form = form)

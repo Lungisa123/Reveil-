@@ -4,7 +4,7 @@ from wtforms.validators import DataRequired, Email, Length, NumberRange, EqualTo
 
 # login class
 class sign_in(FlaskForm):
-    email = StringField('email', validators=[DataRequired(), Email(), Length(max = 254)])
+    email = StringField('Email', validators=[DataRequired(), Email(), Length(max = 254)])
     password = PasswordField('Password', validators=[DataRequired(),Length(min=8)])
     submit = SubmitField("Login")
 

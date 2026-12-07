@@ -11,17 +11,16 @@
 
         <label for="name">{{ form.name.label }}</label>
             {{ form.name( id="name", placeholder = "Name") }}
-        <p id="nameError"></p>
 
-
-        <label for="surName">{{ form.surname.label }}</label>
-
+       
+        <label for="surname">{{ form.surname.label }}</label>
         {{ form.surname( id="surname", placeholder="Surname" ) }}
-        <p id="surNameError"></p>
 
+        <label> {{ form.email.label }} </label>
+        {{ form.email(placeholder = "Email")}}
 
         <label for="password">{{ form.password.label }}</label>
-        {{form.name(id="password", placeholder="Password")}}
+        {{form.password(id="password", placeholder="Password")}}
         <p id="passwordError"></p>
 
 
@@ -32,6 +31,14 @@
          {{message}}
         
          {{ form.submit( placeholder = "Create Account" ) }}
+
+
+         {% for field in form %}
+            {% for error in field.errors %}
+           <p>{{ field.label.text }}: {{ error }}</p>
+            {% endfor %}
+        {% endfor %}
+
         </form>
 </body>
 </html>
