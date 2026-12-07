@@ -7,23 +7,26 @@
 </head>
 <body>
     <form action="/register" method="post">
-        <label for="name">Name</label>
-        <input id="name" type="text" placeholder="name">
+         {{ form.hidden_tag() }}
+
+        <label for="name">{{ form.name.label }}</label>
+            {{ form.name( id="name", placeholder = "Name") }}
         <p id="nameError"></p>
 
 
-        <label for="surName">Sur-Name</label>
-        <input id="surName" type="text" placeholder="sur name">
+        <label for="surName">{{ form.surname.label }}</label>
+        {{ form.surnanme( id="surname", placeholder="Surname" ) }}
         <p id="surNameError"></p>
 
 
-        <label for="password">Password</label>
-        <input id="password" type="password" name="password" placeholder="password">
+        <label for="password">{{ form.password.label }}</label>
+        {{form.name(id="password", placeholder="Password")}}
         <p id="passwordError"></p>
 
 
-        <label for="verifyPassword">Verify-Password</label>
-        <input id="password" type="password" name="VerifyPassword" placeholder="verify password">
+        <label for="verifyPassword">{{ confirm.confirm_password.label }}</label>
+         {{ form.confirm_password() }}
+
         <p id="VerifyPasswordError"></p>
 
         <button type="submit">Register</button>

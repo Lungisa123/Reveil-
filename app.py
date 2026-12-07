@@ -60,18 +60,27 @@ def login():
 @app.route("/Register", methods = ["GET", "POST"])
 @limiter.limit("3 per hour")
 def register():
-    #form = sign_up()
-    return "sho"
-    #if request.method == "POST"
+    form = sign_up()
+
+    if request.method == "POST"
 
         # verify if all form conditions are met
-        #if form.validate_on_submit():
+        if form.validate_on_submit():
+            
+            # Get user data
+            name = form.name.data
+            surname = form.surname.data
+            email = form.email.data
+            password = form.password.data
+            
 
 
 
-    #else:
 
-       # return render_template("register.html", form = form)
+        else:
+            return "Noooooooooooooooo!!"
+    else:
+        return render_template("register.html", form = form)
 
 @app.route("/logout")
 def logout():
