@@ -4,6 +4,8 @@ from flask_session import Session
 from flask_limiter.util import get_remote_address
 from flask_limiter import Limiter
 from datetime import timedelta
+#
+import secrets 
 # security
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -72,9 +74,19 @@ def register():
             surname = form.surname.data
             email = form.email.data
             password = form.password.data
-            
 
+            # insert user in the db
 
+            try:
+                #db.execute("BEGIN TRANSACTION")
+                db.execute("""INSERT INTO users 
+                (name, surname, email, hash) 
+                VALUES (?,?,?,?)""",
+                    name.capitalize(), surname.capitalize(),email.lower(), generate_password_hash(password))
+                #db.execute("COMMIT")
+
+            except ValueError:
+                return render_template(" register.html", form = form, message = "Account already exists :(" )
 
 
         else:
