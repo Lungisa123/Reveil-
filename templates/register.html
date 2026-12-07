@@ -21,13 +21,11 @@
 
         <label for="password">{{ form.password.label }}</label>
         {{form.password(id="password", placeholder="Password")}}
-        <p id="passwordError"></p>
 
 
         <label for="verifyPassword">{{ form.confirm_password.label }}</label>
          {{ form.confirm_password( placeholder = "Confirm password ") }}
 
-        <p id="VerifyPasswordError"></p>
          {{message}}
         
          {{ form.submit( placeholder = "Create Account" ) }}
