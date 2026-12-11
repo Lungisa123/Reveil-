@@ -64,37 +64,33 @@ def login():
 def register():
     form = sign_up()
 
-    if request.method == "POST":
 
-        # verify if all form conditions are met
-        if form.validate_on_submit():
+    # verify if all form conditions are met
+    if form.validate_on_submit():
             
             # Get user data
-            name = form.name.data
-            surname = form.surname.data
-            email = form.email.data
-            password = form.password.data
+        name = form.name.data
+        surname = form.surname.data
+        email = form.email.data
+        password = form.password.data
 
-            # insert user in the db
+        # insert user in the db
 
-            try:
-                #db.execute("BEGIN TRANSACTION")
-                db.execute("""INSERT INTO users 
-                          (name, surname, email, hash) 
-                          VALUES (?,?,?,?)""",
-                          name.capitalize(), surname.capitalize(),email.lower(), generate_password_hash(password))
-                #db.execute("COMMIT")
+        try:
+            #db.execute("BEGIN TRANSACTION")
+            db.execute("""INSERT INTO users 
+                      (name, surname, email, hash) 
+                       VALUES (?,?,?,?)""",
+                        name.capitalize(), surname.capitalize(),email.lower(), generate_password_hash(password))
+            #db.execute("COMMIT")
 
-            except ValueError:
-                return render_template(" register.html", form = form, message = "Account already exists :(" )
+         except ValueError:
+            return render_template(" register.html", form = form, message = "Account already exists :(" )
 
-        # conditions violated by user
-        else:
-            return render_template("register.html", form = form)
-
-
+        # conditions violated by user || request method == GET
     else:
         return render_template("register.html", form = form)
+
 
 @app.route("/logout")
 def logout():
