@@ -84,7 +84,7 @@ def register():
                         name.capitalize(), surname.capitalize(),email.lower(), generate_password_hash(password))
             #db.execute("COMMIT")
 
-         except ValueError:
+        except ValueError:
             return render_template(" register.html", form = form, message = "Account already exists :(" )
 
         # conditions violated by user || request method == GET
